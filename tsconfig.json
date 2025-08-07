@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",                        // ✅ Sửa lại dùng commonjs
+    "moduleResolution": "node",                  // ✅ Không dùng nodenext
+    "resolvePackageJsonExports": false,          // ✅ Không cần thiết nếu không dùng nodenext
+
+    "target": "ES2020",                          // ✅ hoặc ES2021/2022 là ổn
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "isolatedModules": true,
+
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "incremental": true,
+    "skipLibCheck": true,
+
+    "strict": false,
+    "strictNullChecks": false,
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitAny": false,
+    "strictBindCallApply": false,
+    "noFallthroughCasesInSwitch": false
+  }
+}
