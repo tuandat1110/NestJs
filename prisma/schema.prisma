@@ -23,14 +23,26 @@ model Product {
 
 model User {
   id Int @id @default(autoincrement())
-  name String 
+  name String  
   email String @unique 
   password String
   Profile Profile?
+  Post Post[]
 }
 
 model Profile {
   id Int @id @default(autoincrement())
+  bio String?
+  avatar String?
   user User @relation(fields: [userId], references: [id])
   userId Int @unique
 }
+
+model Post {
+  id Int @id @default(autoincrement())
+  title String
+  content String?
+  user User @relation(fields: [userId], references: [id])
+  userId Int 
+}
+

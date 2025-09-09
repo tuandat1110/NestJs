@@ -4,7 +4,7 @@ export class Product {
     productName: string;
     price?: number;
 
-    constructor({id,categoryId,productName,price}){
+    constructor({id,categoryId,productName,price}: Product){
         this.id = id;
         this.categoryId = categoryId;
         this.productName = productName;

@@ -1,5 +1,4 @@
 import { Injectable } from "@nestjs/common";
-import { promises } from "dns";
 import { ProductDto } from "src/dto/product.dto";
 import { Product } from "src/model/product.model";
 import { PrismaService } from "src/prisma/prisma.service";
