@@ -11,6 +11,12 @@ import * as bcrypt from 'bcrypt';
 export class UserService {
     constructor(private readonly prisma: PrismaService){}
 
+    async findByUsername(username: string): Promise<User> {
+        return this.prisma.user.findFirst({
+            where: {username}
+        });
+    }
+
     async validateUser(email: string) {
         const user = await this.prisma.user.findUnique({
             where: {

@@ -2,7 +2,6 @@ import { Injectable } from "@nestjs/common";
 import { PassportStrategy } from "@nestjs/passport";
 import { ExtractJwt, Strategy } from "passport-jwt";
 
-
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
     constructor() {
@@ -13,7 +12,6 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
         })
     }
     validate(payload: any) {
-        throw new Error("Method not implemented."); //chua code doan nay 
-    }
-    
+        return {username: payload.username, sub: payload.id};
+    }  
 }
