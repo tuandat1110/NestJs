@@ -12,4 +12,6 @@ export class UserDto {
     @IsString()
     @MinLength(8, {message: 'The least length of password is 8 !'})
     password: string;
+    createAt: Date;
+    role: string;
 }

@@ -1,5 +1,4 @@
 import { Injectable } from '@nestjs/common';
-import { Prisma } from 'generated/prisma';
 import { PostDto } from 'src/dto/post.dto';
 import { Posts } from 'src/model/post.model';
 import { PrismaService } from 'src/prisma/prisma.service';

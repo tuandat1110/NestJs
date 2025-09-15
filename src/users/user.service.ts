@@ -11,9 +11,9 @@ import * as bcrypt from 'bcrypt';
 export class UserService {
     constructor(private readonly prisma: PrismaService){}
 
-    async findByUsername(username: string): Promise<User> {
+    async findByUsername(username: string): Promise<any> {
         return this.prisma.user.findFirst({
-            where: {username}
+            where: {email: username}
         });
     }
 

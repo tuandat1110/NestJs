@@ -1,15 +1,18 @@
-import { Body, Controller, Delete, Get, HttpStatus, Param, Post, Put, Query, ValidationPipe } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, Post, Put, UseGuards, ValidationPipe } from "@nestjs/common";
 import { UserDto } from "src/dto/user.dto";
 import { User } from "src/model/user.model";
 import { UserService } from "./user.service";
 import { ResponseData } from "src/global/globalClass";
 import { HttpMessage } from "src/global/globalEnum";
-import { UserQueryDto } from "src/dto/userQuery.dto";
-
+import { AuthGuard } from "@nestjs/passport";
+import { RolesGuard } from "src/common/guards/roles.guard";
+import { Roles } from "src/common/decorators/roles.decorator";
 @Controller('users')
 export class UserController {
     constructor(private readonly userService: UserService){}
 
+    @Roles('user')
+    @UseGuards(AuthGuard('jwt'), RolesGuard)
     @Get()
     async getAllUser(): Promise<ResponseData<User[]>> {
         try{

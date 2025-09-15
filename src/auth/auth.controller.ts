@@ -1,8 +1,10 @@
-import { Body, Controller, Post, UseGuards, ValidationPipe } from "@nestjs/common";
+import { Body, Controller, Get, Post, UseGuards, ValidationPipe } from "@nestjs/common";
 import { AuthService } from "./auth.service";
 import { UserDto } from "src/dto/user.dto";
 import { AuthGuard } from "@nestjs/passport";
 import { Request } from '@nestjs/common';
+import { RolesGuard } from "src/common/guards/roles.guard";
+import { Roles } from "src/common/decorators/roles.decorator";
 
 @Controller('auth')
 export class AuthController{
@@ -22,4 +24,10 @@ export class AuthController{
         return await this.authService.register(body);
     }
 
+    @UseGuards(AuthGuard('jwt'))
+    @Roles('user')
+    @Get()
+    async getAllUser(): Promise<any> {
+        return await this.authService.getAllUser();
+    }
 }
